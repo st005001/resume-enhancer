@@ -1,0 +1,261 @@
+/* Global Styles */
+:root {
+  --primary-color: #0052cc;
+  --secondary-color: #0747a6;
+  --text-dark: #172b4d;
+  --text-light: #5e6c84;
+  --bg-light: #f4f5f7;
+  --white: #ffffff;
+  --transition: all 0.3s ease;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Inter", sans-serif;
+  line-height: 1.6;
+  color: var(--text-dark);
+  background-color: var(--white);
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.section {
+  padding: 80px 0;
+}
+
+.text-center {
+  text-align: center;
+}
+.bg-light {
+  background-color: var(--bg-light);
+}
+
+.section-title {
+  font-family: "Poppins", sans-serif;
+  font-size: 2.5rem;
+  margin-bottom: 30px;
+  position: relative;
+}
+
+.subtitle {
+  margin-bottom: 50px;
+  color: var(--text-light);
+}
+
+/* top Section */
+.about-top {
+  background:
+    linear-gradient(rgba(0, 82, 204, 0.85), rgba(0, 82, 204, 0.85));
+  background-size: cover;
+  background-position: center;
+  height: 500px;
+  display: flex;
+  align-items: center;
+  color: var(--white);
+  text-align: center;
+}
+
+.image1-box {
+  width: 100%;
+}
+
+.image1-box img {
+  width: 100vw;
+  height: 500px;
+  object-fit: cover;
+}
+
+
+
+.about-top h1 {
+  font-size: 3.5rem;
+  font-weight: 700;
+  margin-bottom: 15px;
+}
+
+.about-top p {
+  font-size: 1.2rem;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+/* Grids */
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 50px;
+  align-items: center;
+}
+
+/* Image Box */
+.image-box img {
+  width: 100%;
+  height: 250px;
+  border-radius: 12px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+  display: block;
+}
+
+/* Mission Cards */
+.cards-wrapper {
+  display: flex;
+  gap: 30px;
+  justify-content: center;
+}
+
+.mission-vision .card {
+  background: var(--bg-light);
+  padding: 40px;
+  border-radius: 15px;
+  flex: 1;
+  text-align: center;
+  transition: var(--transition);
+}
+
+.mission-vision .card:hover {
+  transform: translateY(-10px);
+  background: var(--white);
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.05);
+}
+
+
+.mission-vision i {
+  font-size: 2.5rem;
+  color: var(--primary-color);
+  margin-bottom: 20px;
+}
+
+/* Leadership Team */
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 30px;
+}
+
+.team-card {
+  text-align: center;
+  padding: 20px;
+}
+
+.member-img {
+  width: 180px;
+  height: 180px;
+  background-color: #ddd;
+  border-radius: 50%;
+  margin: 0 auto 20px;
+  background-size: cover;
+  background-position: center;
+}
+
+.main-ceo {
+  border: 4px solid var(--primary-color);
+  background-image: url("sagar.jpg");
+}
+
+.cto {
+  background-image: url("aditi.jpg");
+}
+
+.ops {
+  background-image: url("rahul.jpg");
+}
+
+.vp-design {
+  background-image: url("priyanka.jpg");
+}
+
+
+.team-card h4 {
+  font-size: 1.3rem;
+  margin-bottom: 5px;
+}
+
+.team-card span {
+  color: var(--primary-color);
+  font-weight: 600;
+  display: block;
+  margin-bottom: 15px;
+}
+
+/* Shareholders */
+.shareholder-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 15px;
+}
+
+.shareholder-item {
+  background: #fff;
+  border: 1px solid #e1e4e8;
+  padding: 15px 25px;
+  border-radius: 50px;
+  font-size: 0.95rem;
+}
+
+/* Contact Section */
+.contact-list {
+  list-style: none;
+}
+
+.contact-list li {
+  margin-bottom: 15px;
+  font-size: 1.1rem;
+}
+
+.contact-list i {
+  color: var(--primary-color);
+  margin-right: 15px;
+}
+
+.contact-card {
+  background: var(--white);
+  padding: 40px;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+}
+
+.btn {
+  display: inline-block;
+  padding: 12px 30px;
+  background-color: var(--primary-color);
+  color: var(--white);
+  text-decoration: none;
+  border-radius: 5px;
+  margin-top: 20px;
+  transition: var(--transition);
+}
+
+.btn:hover {
+  background-color: var(--secondary-color);
+}
+
+/* Footer */
+.about-footer {
+  padding: 40px 0;
+  text-align: center;
+  border-top: 1px solid #eee;
+  color: var(--text-light);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .grid-2 {
+    grid-template-columns: 1fr;
+  }
+  .about-top h1 {
+    font-size: 2.5rem;
+  }
+  .cards-wrapper {
+    flex-direction: column;
+  }
+}

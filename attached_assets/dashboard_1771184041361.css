@@ -1,0 +1,81 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: linear-gradient(135deg, #eef2f7, #d9e4f5);
+    font-family: "Segoe UI", Arial, sans-serif;
+    min-height: 100vh;
+}
+
+
+.logo {
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.nav-links a {
+    color: #fff;
+    text-decoration: none;
+    margin-left: 18px;
+    font-size: 15px;
+}
+
+.nav-links a:hover {
+    text-decoration: underline;
+}
+
+/* Dashboard container */
+.container {
+    width: 700px;
+    margin: 120px auto;
+    background: #ffffff;
+    padding: 50px;
+    text-align: center;
+    border-radius: 14px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+}
+
+/* Welcome text */
+.container h1 {
+    font-size: 26px;
+    color: #563c5f;
+    margin-bottom: 30px;
+}
+
+/* Button */
+.container button {
+    background: linear-gradient(135deg, #563c5f, #563c5f);
+    color: #fff;
+    border: none;
+    padding: 14px 32px;
+    font-size: 16px;
+    font-weight: 600;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 20px #31143b;
+}
+
+.container button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 25px #563c5f;
+}
+
+.container a {
+    text-decoration: none;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .container {
+        width: 90%;
+        padding: 35px 25px;
+    }
+
+    .container h1 {
+        font-size: 22px;
+    }
+}

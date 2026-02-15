@@ -1,0 +1,40 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: #525659; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+
+.resume-a4 { width: 210mm; min-height: 297mm; background: white; margin: 20px auto; box-shadow: 0 0 20px rgba(0,0,0,0.4); }
+
+/* --- TEMPLATE 1: ANDREW GREEN --- */
+.temp_andrew .andrew-layout { display: flex; min-height: 297mm; }
+.temp_andrew .left-col { width: 68%; padding: 40px; }
+.temp_andrew .sidebar { width: 32%; background: #004d4d; color: white; padding: 40px 25px; }
+
+.temp_andrew header { display: flex; justify-content: space-between; border-bottom: 2px solid #00a8a8; padding-bottom: 20px; margin-bottom: 20px; }
+.temp_andrew .profile-pic { width: 100px; height: 100px; border-radius: 10px; object-fit: cover; border: 3px solid #00a8a8; }
+.temp_andrew h1 { font-size: 34px; color: #333; }
+.temp_andrew .title { color: #00a8a8; font-size: 18px; margin-bottom: 10px; }
+.temp_andrew .contact-strip { font-size: 12px; color: #666; line-height: 1.5; }
+
+.temp_andrew .heading { border-bottom: 1px solid #ddd; margin: 25px 0 10px; font-size: 16px; color: #333; letter-spacing: 1px; }
+.temp_andrew .side-sec h3 { font-size: 16px; border-bottom: 1px solid rgba(255,255,255,0.3); padding-bottom: 5px; margin-top: 30px; }
+.temp_andrew p { font-size: 14px; line-height: 1.6; color: #444; margin-bottom: 10px; }
+.temp_andrew .sidebar p { color: #d1d1d1; font-size: 13px; }
+
+/* --- TEMPLATE 2-20: DYNAMIC VARIATIONS --- */
+.temp_modern { border-left: 15px solid #2563eb; padding: 50px; }
+.temp_modern h1 { color: #2563eb; }
+
+.temp_ats { padding: 50px; font-family: 'Times New Roman', serif; }
+.temp_ats h1 { text-align: center; font-size: 30px; }
+
+.temp_creative { background: #fffcf9; padding: 40px; border: 10px solid #ff4757; }
+.temp_creative h1 { color: #ff4757; font-family: 'Arial Black'; }
+
+.temp_dark { background: #121212; color: #fff; padding: 50px; }
+.temp_dark .resume-a4 { background: #121212; }
+.temp_dark h1, .temp_dark h3 { color: #00e676; }
+
+/* --- GENERATE STYLE 6 TO 20 BY CHANGING COLORS --- */
+.temp_6 { border-top: 20px solid #8e44ad; padding: 40px; }
+.temp_7 { border-top: 20px solid #f39c12; padding: 40px; }
+.temp_8 { border-top: 20px solid #c0392b; padding: 40px; }
+/* ... Add colors for the rest as needed ... */
