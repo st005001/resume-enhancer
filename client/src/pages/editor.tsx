@@ -9,7 +9,8 @@ import { PersonalForm } from "@/components/editor/personal-form";
 import { ExperienceForm } from "@/components/editor/experience-form";
 import { EducationForm } from "@/components/editor/education-form";
 import { SkillsProjectsForm } from "@/components/editor/skills-projects-form";
-import { ArrowLeft, ArrowRight, Eye, Save } from "lucide-react";
+import { SectionOrderForm } from "@/components/editor/section-order-form";
+import { ArrowLeft, ArrowRight, Eye, Save, Layout, CheckCircle } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 
 export default function Editor() {
@@ -24,7 +25,7 @@ export default function Editor() {
     mode: "onChange", 
   });
 
-  const { handleSubmit, formState: { isValid } } = methods;
+  const { handleSubmit } = methods;
 
   const onSubmit = (data: ResumeData) => {
     setResumeData(data);
@@ -35,19 +36,7 @@ export default function Editor() {
     setLocation("/preview");
   };
 
-  // Auto-save to context when navigating between tabs could be good,
-  // but for now we just rely on the form state being preserved if we don't unmount.
-  // Actually, tabs keep content mounted in Shadcn usually? No, Radix unmounts by default.
-  // We should sync form state to context on tab change to be safe, or just use one big form.
-  // Since we are using FormProvider at the top level here, the form state persists across tabs.
-  
-  // However, if we leave the page, we lose data if we don't save to context.
-  // Let's watch the form and update context periodically or on specific actions?
-  // Simpler: Just save on "Preview" click.
-
   const handlePreview = () => {
-    // We allow preview even if invalid, but we should probably warn?
-    // Let's just save current form values to context
     const currentValues = methods.getValues();
     setResumeData(currentValues);
     setLocation("/preview");
@@ -55,7 +44,6 @@ export default function Editor() {
 
   return (
     <div className="min-h-screen bg-background flex flex-col">
-      {/* Header */}
       <header className="border-b bg-card sticky top-0 z-10">
         <div className="container mx-auto px-4 h-16 flex items-center justify-between">
           <div className="flex items-center gap-4">
@@ -75,23 +63,25 @@ export default function Editor() {
         </div>
       </header>
 
-      {/* Main Content */}
       <main className="flex-1 container mx-auto px-4 py-8 max-w-4xl">
         <FormProvider {...methods}>
           <form onSubmit={handleSubmit(onSubmit)} className="space-y-8">
             <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
-              <TabsList className="grid w-full grid-cols-4 mb-8">
+              <TabsList className="grid w-full grid-cols-5 mb-8 overflow-x-auto">
                 <TabsTrigger value="personal">Personal</TabsTrigger>
                 <TabsTrigger value="experience">Experience</TabsTrigger>
                 <TabsTrigger value="education">Education</TabsTrigger>
                 <TabsTrigger value="skills">Skills & Projects</TabsTrigger>
+                <TabsTrigger value="layout" className="flex items-center gap-2">
+                  <Layout className="h-4 w-4" /> Layout
+                </TabsTrigger>
               </TabsList>
               
               <div className="bg-card border rounded-xl p-6 shadow-sm min-h-[500px]">
                 <TabsContent value="personal" className="mt-0">
                   <div className="mb-6">
                      <h2 className="text-2xl font-bold">Personal Information</h2>
-                     <p className="text-muted-foreground">Start with the basics. Recruiters need to know who you are.</p>
+                     <p className="text-muted-foreground">Add your details and a professional photo.</p>
                   </div>
                   <PersonalForm />
                   <div className="flex justify-end mt-8">
@@ -104,7 +94,7 @@ export default function Editor() {
                 <TabsContent value="experience" className="mt-0">
                   <div className="mb-6">
                      <h2 className="text-2xl font-bold">Work Experience</h2>
-                     <p className="text-muted-foreground">List your relevant work history, starting with the most recent.</p>
+                     <p className="text-muted-foreground">List your relevant work history.</p>
                   </div>
                   <ExperienceForm />
                   <div className="flex justify-between mt-8">
@@ -137,8 +127,22 @@ export default function Editor() {
                   <SkillsProjectsForm />
                    <div className="flex justify-between mt-8">
                     <Button type="button" variant="outline" onClick={() => setActiveTab("education")}>Back</Button>
+                    <Button type="button" onClick={() => setActiveTab("layout")}>
+                      Next: Layout <ArrowRight className="ml-2 h-4 w-4" />
+                    </Button>
+                  </div>
+                </TabsContent>
+
+                <TabsContent value="layout" className="mt-0">
+                  <div className="mb-6">
+                     <h2 className="text-2xl font-bold">Resume Layout</h2>
+                     <p className="text-muted-foreground">Drag and drop sections to reorder how they appear on your resume.</p>
+                  </div>
+                  <SectionOrderForm />
+                   <div className="flex justify-between mt-8">
+                    <Button type="button" variant="outline" onClick={() => setActiveTab("skills")}>Back</Button>
                     <Button onClick={handleSubmit(onSubmit)} className="bg-green-600 hover:bg-green-700 text-white">
-                      Finish & Preview <CheckCircleIcon className="ml-2 h-4 w-4" />
+                      Finish & Preview <CheckCircle className="ml-2 h-4 w-4" />
                     </Button>
                   </div>
                 </TabsContent>
@@ -148,11 +152,5 @@ export default function Editor() {
         </FormProvider>
       </main>
     </div>
-  );
-}
-
-function CheckCircleIcon({ className }: { className?: string }) {
-  return (
-    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
   );
 }

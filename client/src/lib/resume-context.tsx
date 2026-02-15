@@ -13,6 +13,7 @@ export const resumeSchema = z.object({
     website: z.string().url("Invalid Website URL").optional().or(z.literal("")),
     title: z.string().min(1, "Job Title is required"),
     summary: z.string().optional(),
+    profileImg: z.string().optional(),
   }),
   experience: z.array(
     z.object({
@@ -43,7 +44,8 @@ export const resumeSchema = z.object({
       link: z.string().url().optional().or(z.literal("")),
     })
   ),
-  theme: z.enum(["modern", "classic", "minimal"]).default("modern"),
+  sectionOrder: z.array(z.string()).default(["summary", "experience", "education", "projects"]),
+  theme: z.enum(["modern", "classic", "minimal", "creative", "compact", "bold"]).default("modern"),
 });
 
 export type ResumeData = z.infer<typeof resumeSchema>;
@@ -60,11 +62,13 @@ const initialData: ResumeData = {
     website: "",
     title: "",
     summary: "",
+    profileImg: "",
   },
   experience: [],
   education: [],
   skills: [],
   projects: [],
+  sectionOrder: ["summary", "experience", "education", "projects"],
   theme: "modern",
 };
 
@@ -79,7 +83,7 @@ interface ResumeContextType {
 
 const ResumeContext = createContext<ResumeContextType | undefined>(undefined);
 
-const STORAGE_KEY = "pro_resume_data_v1";
+const STORAGE_KEY = "pro_resume_data_v2";
 
 export function ResumeProvider({ children }: { children: ReactNode }) {
   const [resumeData, setResumeDataState] = useState<ResumeData>(initialData);
@@ -91,7 +95,6 @@ export function ResumeProvider({ children }: { children: ReactNode }) {
       const saved = localStorage.getItem(STORAGE_KEY);
       if (saved) {
         const parsed = JSON.parse(saved);
-        // Basic validation/merging could go here
         setResumeDataState({ ...initialData, ...parsed });
       }
     } catch (e) {
@@ -122,7 +125,7 @@ export function ResumeProvider({ children }: { children: ReactNode }) {
   };
 
   if (!isLoaded) {
-    return null; // or a loading spinner
+    return null;
   }
 
   return (
