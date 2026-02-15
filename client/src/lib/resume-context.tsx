@@ -124,13 +124,9 @@ export function ResumeProvider({ children }: { children: ReactNode }) {
     localStorage.removeItem(STORAGE_KEY);
   };
 
-  if (!isLoaded) {
-    return null;
-  }
-
   return (
     <ResumeContext.Provider value={{ resumeData, setResumeData, updateSection, resetResume }}>
-      {children}
+      {isLoaded ? children : <div className="min-h-screen flex items-center justify-center bg-background">Loading...</div>}
     </ResumeContext.Provider>
   );
 }
