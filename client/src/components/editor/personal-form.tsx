@@ -26,7 +26,7 @@ export function PersonalForm() {
   return (
     <div className="space-y-4 animate-in fade-in slide-in-from-bottom-4 duration-500">
       <div className="flex flex-col items-center gap-4 mb-6">
-        <FormLabel>Profile Picture</FormLabel>
+        <label className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70">Profile Picture</label>
         <div className="relative">
           <Avatar className="h-24 w-24 border-2 border-primary/20">
             <AvatarImage src={profileImg} />
